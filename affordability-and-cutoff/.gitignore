@@ -1,0 +1,15 @@
+# Kaggle data: not allowed to share, and too large for GitHub
+data/
+*.csv
+*.zip
+
+# Kaggle credentials
+kaggle.json
+access_token
+
+# Python and Jupyter
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
