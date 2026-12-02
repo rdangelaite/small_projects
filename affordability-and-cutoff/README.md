@@ -1,9 +1,29 @@
-[README.md](https://github.com/user-attachments/files/35639393/README.md)
 # Can we spot risky loans before we approve them?
 
 A 5-minute business report built on the Home Credit loan data. It reuses code from my earlier, larger project ([DS_M3_S4_Home_Credit](https://github.com/rdangelaite/rdangelaite_Turing_projects/tree/main/DS_M3_S4_Home_Credit)) and turns it into one focused question with a recommendation.
 
 **Open [`affordability_and_cutoff.ipynb`](affordability_and_cutoff.ipynb) to read the report.** GitHub shows it with all charts, so you don't need to run anything.
+
+## About this project
+
+This is a small practice project. I took my earlier, larger Home Credit project and turned it into a short report: one business question, three findings and a recommendation, readable in about 5 minutes.
+
+To keep it small, I reused what I already had instead of starting over:
+
+- **Data:** the same Kaggle Home Credit data, but only the main application table and a random sample of 50,000 of its 307,511 loans. The sample is representative: 8.0% of its loans had payment problems, compared with 8.1% in the full data.
+- **Code:** the data clean-up, the statistical test, the chart functions and the tuned LightGBM settings all come from the earlier project (`helpers.py` notes what was copied).
+
+| | Earlier project | This project |
+|---|---|---|
+| Goal | Build and deploy a model that predicts payment problems | Answer one business question and recommend an action |
+| Data | 7 tables: applications, credit bureau, previous loans, card and instalment payments | 1 table: applications |
+| Loans used | All 307,511 | Random sample of 50,000 |
+| Work | 4 notebooks: exploration, statistical tests, model tuning, cloud deployment | 1 notebook |
+| Model | XGBoost and LightGBM, tuned with Optuna | LightGBM with the earlier settings, no new tuning |
+| Model quality (AUC) | 0.765 with application data, 0.78 with all tables | 0.75 |
+| Written for | Technical readers | Non-technical readers |
+
+The model here scores a little lower because it learns from fewer loans and fewer tables. It is still clearly good enough to show the pattern, so if anything the results are on the cautious side.
 
 ## The question
 
